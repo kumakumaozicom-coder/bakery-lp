@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>採用エントリー｜ベーカリー ウェルカム</title>
+
+<!-- ===========================================================
+  FONTS
+  日本語：Noto Sans JP（太ゴシックで締める / 700・900を多用）
+  英字看板：Anton（アメリカンなデリ看板の“ドン”とした太さ）
+  英字ラベル：Archivo（キッカー等の細かいアルファベット）
+  ※ネット環境が無い場合はシステムのゴシックにフォールバック
+============================================================ -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+<style>
+/* ===========================================================
+   0. デザイントークン（この3色＋2補助色だけで作る）
+=========================================================== */
+:root{
+  --white:#FFFFFF;
+  --paper:#F5F7FA;        /* ほんのり寒色よりの白（区切り面のみ） */
+  --ink:#0E1116;          /* ほぼ黒（文字・締め） */
+  --navy:#0B2E63;         /* アメリカンなディープネイビー（看板色） */
+  --blue:#1E63E9;         /* 差し色の明るいブルー（点で使う） */
+  --line:#E4E8EF;         /* 極薄い罫線 */
+  --muted:#5B6470;        /* 補助テキスト */
+  --warn:#B4623B;         /* 未入力の注意（赤ではなく落ち着いたテラコッタ寄り） */
+
+  --maxw:520px;           /* スマホ縦のカラム幅（PCでは中央に置く） */
+  --pad:24px;             /* 左右の基本マージン */
+  --sp:72px;              /* セクション上下の“広い”余白 */
+  --radius:14px;
+  --shadow:0 10px 30px rgba(11,46,99,.10);
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"Noto Sans JP",system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  color:var(--ink);
+  background:var(--navy); /* カラム外＝ネイビーで“意図した”額装に見せる */
+  line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;}
+
+/* スマホ縦のカラム。PCでは中央に浮かせて“端末っぽく”見せる */
+.app{
+  max-width:var(--maxw);
+  margin:0 auto;
+  background:var(--white);
+  min-height:100vh;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 0 80px rgba(0,0,0,.35);
+}
+
+/* ===========================================================
+   1. 上部：ブルー×ホワイトの庇ストライプ（アメリカンなデリ感）
+=========================================================== */
+.awning{
+  height:7px;
+  background:repeating-linear-gradient(
+    90deg,var(--navy) 0 22px,#EDEFF3 22px 44px);
+  opacity:.9;
+  box-shadow:inset 0 -1px 0 rgba(11,46,99,.18);
+}
+
+/* ヘッダー：最小限。事務っぽさを出さない */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px var(--pad);
+  border-bottom:1px solid var(--line);
+  background:var(--white);
+}
+.brand{font-weight:900;letter-spacing:.02em;font-size:16px;}
+.brand span{color:var(--blue);}
+.topbar .tag{
+  font-family:"Archivo",sans-serif;font-weight:800;font-size:11px;
+  letter-spacing:.18em;color:var(--navy);
+  border:1.5px solid var(--navy);border-radius:999px;padding:4px 10px;
+}
+
+/* ===========================================================
+   2. ヒーロー：全画面の大きな写真＋看板タイポ
+=========================================================== */
+.hero{
+  position:relative;
+  height:86vh;min-height:560px;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  color:var(--white);
+  overflow:hidden;
+}
+/* 写真プレースホルダ（差し替え箇所）。
+   “暗めのパン屋の写真”を想定した暖色グレー→下だけネイビーに沈める。
+   これで全面フラットネイビー（IT・病院っぽさ）を避け、写真前提の額に見せる */
+.hero .photo{
+  position:absolute;inset:0;
+  background:
+    /* 文字を読ませる暗幕（写真の上に重ねる） */
+    linear-gradient(180deg,
+      rgba(24,20,16,.10) 0%,
+      rgba(20,28,45,.30) 42%,
+      rgba(11,34,72,.82) 76%,
+      rgba(7,22,51,.95) 100%),
+    /* 仮素材：パン職人が成形する朝の作業（Pexels 30918892） */
+    url('https://images.pexels.com/photos/30918892/pexels-photo-30918892.jpeg?auto=compress&cs=tinysrgb&w=1080') center 30%/cover no-repeat,
+    /* 読み込み失敗時のフォールバック */
+    linear-gradient(150deg,#8d827a 0%, #6a6560 40%, #4c4e56 70%, #3a3f4a 100%);
+}
+.hero .photo::after{ /* フィルム風の粒子で“写真感”を足す */
+  content:"";position:absolute;inset:0;
+  background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:3px 3px;mix-blend-mode:overlay;opacity:.6;
+}
+.hero .scrim{ /* さらに文字周りだけ軽く締める */
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(7,22,51,0) 55%,rgba(7,22,51,.35) 100%);
+}
+.hero .inner{position:relative;padding:0 var(--pad) 40px;}
+.kicker{
+  font-family:"Archivo",sans-serif;font-weight:800;font-size:12px;
+  letter-spacing:.22em;text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;opacity:.95;
+}
+.kicker::before{content:"";width:26px;height:2px;background:var(--blue);display:inline-block;}
+.hero h1{
+  font-family:"Archivo",sans-serif;font-weight:900;
+  font-size:clamp(44px,13.5vw,64px);line-height:.9;letter-spacing:-.02em;
+  margin:0 0 16px;text-transform:uppercase;
+}
+.hero h1 em{
+  color:var(--blue);font-style:normal;
+  -webkit-text-stroke:0;text-shadow:0 2px 20px rgba(30,99,233,.35);
+}
+.hero .lead{
+  font-weight:700;font-size:16px;line-height:1.7;max-width:22em;
+  margin:0 0 8px;text-shadow:0 1px 8px rgba(0,0,0,.3);
+}
+.hero .sub{font-size:13px;color:rgba(255,255,255,.8);font-weight:500;}
+.scrollcue{
+  position:absolute;left:50%;bottom:16px;transform:translateX(-50%);
+  font-family:"Archivo",sans-serif;font-size:10px;letter-spacing:.25em;
+  color:rgba(255,255,255,.85);display:flex;flex-direction:column;align-items:center;gap:6px;
+}
+.scrollcue .bar{width:1px;height:26px;background:rgba(255,255,255,.6);animation:cue 1.8s var(--ease) infinite;}
+@keyframes cue{0%{transform:scaleY(.2);transform-origin:top;}50%{transform:scaleY(1);transform-origin:top;}50.1%{transform-origin:bottom;}100%{transform:scaleY(.2);transform-origin:bottom;}}
+
+/* 差し替えガイド（本番では消す）。主張せず、額の隅に小さく */
+.swap{
+  position:absolute;top:14px;right:14px;z-index:5;
+  font-family:"Archivo",sans-serif;font-size:9px;letter-spacing:.12em;
+  text-transform:uppercase;
+  background:rgba(10,20,40,.35);color:rgba(255,255,255,.7);font-weight:700;
+  padding:5px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.22);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+}
+
+/* ===========================================================
+   3. セクション共通
+=========================================================== */
+section{padding:var(--sp) var(--pad);}
+.eyebrow{
+  font-family:"Archivo",sans-serif;font-weight:800;font-size:12px;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--blue);
+  display:flex;align-items:center;gap:10px;margin-bottom:16px;
+}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--blue);}
+h2{
+  font-weight:900;font-size:clamp(26px,7.5vw,34px);line-height:1.3;
+  letter-spacing:.01em;margin:0 0 18px;
+}
+h2 .u{
+  background:linear-gradient(transparent 62%, rgba(30,99,233,.22) 62%);
+}
+.body{font-size:15.5px;color:#2A303A;font-weight:500;}
+.body p{margin:0 0 16px;}
+
+/* 交互に置く“全幅写真ブロック” */
+.shot{
+  position:relative;height:60vw;max-height:420px;margin:0 calc(var(--pad)*-1);
+  overflow:hidden;
+}
+.shot .photo{position:absolute;inset:0;}
+/* 仮素材（Pexels）。読み込み失敗時は暖色グレーの額にフォールバック */
+.shot--bread .photo{
+  background:
+    url('https://images.pexels.com/photos/8633662/pexels-photo-8633662.jpeg?auto=compress&cs=tinysrgb&w=1200') center/cover no-repeat,
+    linear-gradient(135deg,#cbb8a4,#a8a29a 55%,#7d818b);
+}
+.shot--store .photo{
+  background:
+    url('https://images.pexels.com/photos/33593109/pexels-photo-33593109.jpeg?auto=compress&cs=tinysrgb&w=1200') center/cover no-repeat,
+    linear-gradient(135deg,#3a3f4a,#0B2E63 70%,#123a78);
+}
+.shot--hands .photo{background:linear-gradient(135deg,#c3bcb2,#9a9aa0 60%,#6f7a90);}
+.shot .photo::after{
+  content:"";position:absolute;inset:0;
+  background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:3px 3px;mix-blend-mode:overlay;opacity:.5;
+}
+.shot::after{ /* キャプション用の下スクリム */
+  content:"";position:absolute;left:0;right:0;bottom:0;height:48%;
+  background:linear-gradient(transparent,rgba(7,22,51,.55));pointer-events:none;z-index:1;
+}
+.shot .cap{
+  position:absolute;left:16px;bottom:14px;z-index:2;color:var(--white);
+  font-weight:700;font-size:13px;text-shadow:0 1px 8px rgba(0,0,0,.4);
+}
+
+/* ===========================================================
+   4. 「働くということ」スタッフの声
+=========================================================== */
+.voices{background:var(--paper);}
+.voice{
+  background:var(--white);border-radius:var(--radius);padding:20px;
+  box-shadow:var(--shadow);margin-bottom:16px;
+  display:flex;gap:14px;align-items:flex-start;
+}
+.voice .ava{
+  flex:0 0 52px;height:52px;border-radius:50%;
+  background:linear-gradient(135deg,var(--navy),var(--blue));
+  display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;
+}
+.voice q{display:block;font-weight:700;font-size:15px;line-height:1.7;margin-bottom:8px;quotes:none;}
+.voice .who{font-size:12px;color:var(--muted);font-weight:600;}
+
+/* ===========================================================
+   5. 「大事にしていること」アイコン付きリスト
+=========================================================== */
+.values .item{
+  display:flex;gap:14px;align-items:flex-start;
+  padding:18px 0;border-bottom:1px solid var(--line);
+}
+.values .item:last-child{border-bottom:0;}
+.values .n{
+  font-family:"Archivo",sans-serif;font-weight:900;font-size:20px;color:var(--blue);
+  flex:0 0 auto;line-height:1;padding-top:3px;min-width:34px;letter-spacing:-.01em;
+}
+.values .t{font-weight:900;font-size:16px;margin-bottom:4px;}
+.values .d{font-size:14px;color:#3A414C;font-weight:500;}
+
+/* ===========================================================
+   5b. What you get（働くと得られること）
+=========================================================== */
+.get .row{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line);}
+.get .row:last-child{border-bottom:0;}
+.get .ck{
+  flex:0 0 26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;margin-top:2px;
+}
+.get .tt{font-weight:800;font-size:16px;margin-bottom:3px;line-height:1.5;}
+.get .dd{font-size:14px;color:#3A414C;font-weight:500;}
+
+/* ===========================================================
+   5c. 入口（職種＋働き方）— パンだけに見せない
+=========================================================== */
+.ways-sec .note,.ways-sec .note2{font-size:13px;color:var(--muted);font-weight:600;line-height:1.7;}
+.ways-sec .note{margin:-4px 0 8px;}
+.ways-sec .subh{
+  font-weight:900;font-size:15px;margin:26px 0 14px;display:flex;align-items:center;gap:9px;
+}
+.ways-sec .subh .no{
+  font-family:"Archivo",sans-serif;font-weight:900;color:#fff;background:var(--navy);
+  width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;
+}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.role{
+  background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  box-shadow:0 4px 16px rgba(11,46,99,.06);
+}
+.role .thumb{height:94px;background:#c7d3ea center/cover no-repeat;}
+.role .rt{font-weight:900;font-size:15px;padding:10px 12px 2px;}
+.role .rd{font-size:12px;color:var(--muted);font-weight:600;padding:0 12px 12px;line-height:1.5;}
+.role-note{
+  margin:14px 0 4px;background:var(--paper);border-radius:10px;padding:12px 14px;
+  font-size:13px;color:#3A414C;font-weight:600;line-height:1.7;
+}
+.role-note b{color:var(--navy);}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.way{border:1.5px solid var(--line);border-radius:12px;padding:14px;}
+.way .wt{font-weight:900;font-size:15px;color:var(--navy);margin-bottom:4px;}
+.way .wd{font-size:12px;color:#3A414C;font-weight:600;line-height:1.6;}
+.ways-sec .note2{margin-top:16px;background:var(--paper);border-radius:10px;padding:12px 14px;}
+
+/* ===========================================================
+   5d. Honest（正直、大変なところ）
+=========================================================== */
+.honest{background:var(--paper);}
+.honest .note{font-size:14px;color:var(--muted);font-weight:600;margin:-6px 0 20px;}
+.honest .hrow{
+  display:flex;gap:13px;align-items:flex-start;background:var(--white);border-radius:12px;
+  padding:16px;margin-bottom:12px;box-shadow:0 4px 16px rgba(11,46,99,.06);
+}
+.honest .hi{flex:0 0 auto;width:8px;height:8px;background:var(--navy);margin-top:8px;transform:rotate(45deg);}
+.honest .ht{font-weight:800;font-size:15px;margin-bottom:2px;}
+.honest .hd{font-size:13.5px;color:#3A414C;font-weight:500;}
+
+/* ===========================================================
+   5e. FAQ（面接で聞きにくいこと、先に答える）
+=========================================================== */
+.faq details{border-bottom:1px solid var(--line);}
+.faq summary{
+  list-style:none;cursor:pointer;padding:18px 34px 18px 0;position:relative;
+  font-weight:800;font-size:15.5px;color:var(--ink);line-height:1.5;
+}
+.faq summary::-webkit-details-marker{display:none;}
+.faq summary::after{
+  content:"+";position:absolute;right:2px;top:15px;font-size:22px;font-weight:400;
+  color:var(--blue);transition:transform .2s var(--ease);
+}
+.faq details[open] summary::after{content:"–";}
+.faq .a{padding:0 0 20px;font-size:14px;color:#3A414C;font-weight:500;line-height:1.85;}
+
+/* ===========================================================
+   5f. Terms（働く条件を数字で）
+=========================================================== */
+.terms .pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;}
+.terms .tp{
+  background:#F0F4FB;border:1px solid #D7E1F3;color:var(--navy);
+  border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:800;
+}
+.terms .trow{padding:15px 0;border-bottom:1px solid var(--line);}
+.terms .trow:last-of-type{border-bottom:0;}
+.terms .tk{
+  font-family:"Archivo",sans-serif;font-weight:800;font-size:11px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--blue);margin-bottom:5px;
+}
+.terms .tv{font-weight:800;font-size:16px;color:var(--ink);line-height:1.5;}
+.terms .tv b{color:var(--navy);}
+.terms .tv small{display:block;font-weight:600;font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.6;}
+.terms .note{
+  margin-top:20px;font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.75;
+  background:var(--paper);border-radius:10px;padding:13px 15px;
+}
+.terms .note strong{color:var(--warn);}
+
+/* ===========================================================
+   6. フォーム前の“語りかけ”（選考ではなく、すり合わせ）
+=========================================================== */
+/* 白基調。左に太いネイビーの罫を効かせ“語りかけ”を締める（暗い面を増やさない） */
+.prelude{
+  background:var(--white);color:var(--ink);text-align:left;
+  border-left:5px solid var(--navy);
+  margin:0 0 0 0;
+}
+.prelude .body b{color:var(--navy);}
+.prelude .pill{
+  display:inline-block;margin-top:6px;background:#F0F4FB;
+  border:1px solid #D7E1F3;color:var(--navy);border-radius:999px;
+  padding:9px 16px;font-size:13px;font-weight:800;
+}
+
+/* ===========================================================
+   7. フォーム本体：Googleフォームに“見せない”ための工夫
+   - 灰色の箱を作らない：入力は下線のみ
+   - 1画面1テーマのステップ制（typeform風）で長さを感じさせない
+   - 選択はチップ（タップ）中心にして記入負担を減らす
+=========================================================== */
+.entry{padding-top:56px;}
+.entry .stephead{
+  display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;
+}
+.entry .stepno{
+  font-family:"Archivo",sans-serif;font-weight:700;font-size:11px;letter-spacing:.16em;
+  color:var(--muted);
+}
+.entry .stepno b{color:var(--navy);font-weight:800;font-size:12px;}
+.progress{height:3px;background:var(--line);border-radius:999px;overflow:hidden;margin:12px 0 28px;}
+.progress i{display:block;height:100%;width:25%;background:var(--blue);border-radius:999px;transition:width .45s var(--ease);}
+
+.fstep{display:none;animation:rise .5s var(--ease) both;}
+.fstep.active{display:block;}
+@keyframes rise{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+
+.fstep .q{font-weight:900;font-size:20px;line-height:1.5;margin:0 0 6px;}
+.fstep .hint{font-size:13px;color:var(--muted);font-weight:500;margin:0 0 20px;}
+
+/* 下線だけの入力（箱を消す） */
+.field{margin-bottom:26px;}
+.field > label{display:block;font-weight:700;font-size:14px;margin-bottom:8px;}
+.field .opt{color:var(--muted);font-weight:600;font-size:12px;margin-left:6px;}
+.underline{
+  width:100%;border:0;border-bottom:2px solid var(--line);
+  background:transparent;padding:10px 2px;font-size:16px;font-family:inherit;
+  color:var(--ink);transition:border-color .25s var(--ease);
+}
+.underline:focus{outline:0;border-bottom-color:var(--blue);}
+textarea.underline{border:2px solid var(--line);border-radius:12px;padding:14px;min-height:110px;resize:vertical;line-height:1.7;}
+textarea.underline:focus{border-color:var(--blue);}
+.underline::placeholder{color:#AEB6C2;}
+
+/* チップ選択 */
+.chips{display:flex;flex-wrap:wrap;gap:10px;}
+.chip{
+  border:1.5px solid var(--line);background:var(--white);
+  border-radius:999px;padding:10px 16px;font-size:14px;font-weight:700;color:#3A414C;
+  transition:all .2s var(--ease);
+}
+.chip:hover{border-color:var(--blue);}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff;}
+.chip.on::before{content:"✓ ";}
+
+/* ステップのボタン */
+.fnav{display:flex;gap:12px;margin-top:8px;}
+.btn{
+  flex:1;border:0;border-radius:12px;padding:16px;font-weight:900;font-size:15px;
+  transition:transform .15s var(--ease),background .2s;
+}
+.btn:active{transform:translateY(1px);}
+.btn--primary{background:var(--navy);color:#fff;}
+.btn--primary:hover{background:#0a2957;}
+.btn--ghost{flex:0 0 auto;background:transparent;color:var(--navy);border:1.5px solid var(--line);padding:16px 20px;}
+
+/* 送信後 */
+.done{display:none;text-align:center;padding:20px 0 8px;}
+.done.show{display:block;animation:rise .5s var(--ease) both;}
+.done .mark{
+  width:64px;height:64px;border-radius:50%;background:var(--blue);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 18px;
+}
+.done h3{font-weight:900;font-size:22px;margin:0 0 10px;}
+.done p{color:var(--muted);font-weight:500;font-size:14px;margin:0;}
+
+/* ===========================================================
+   8. フッター & 固定CTA
+=========================================================== */
+footer{
+  background:var(--navy);color:rgba(255,255,255,.65);text-align:center;
+  padding:36px var(--pad) 110px;font-size:12px;
+}
+footer .fbrand{font-weight:900;color:#fff;font-size:15px;margin-bottom:6px;letter-spacing:.02em;}
+footer .fbrand span{color:var(--blue);}
+
+.cta{
+  position:fixed;left:50%;bottom:0;transform:translateX(-50%);
+  width:100%;max-width:var(--maxw);z-index:40;
+  padding:12px var(--pad) calc(12px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(255,255,255,0),var(--white) 30%);
+  opacity:0;pointer-events:none;transition:opacity .35s var(--ease);
+}
+.cta.show{opacity:1;pointer-events:auto;}
+.cta button{
+  width:100%;background:var(--blue);color:#fff;border:0;border-radius:14px;
+  padding:17px;font-weight:900;font-size:16px;box-shadow:0 8px 24px rgba(30,99,233,.4);
+}
+.cta button::after{content:" →";}
+
+/* スクロールで浮かび上がる演出（素人っぽさ回避） */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease);}
+.reveal.in{opacity:1;transform:none;}
+
+@media (min-width:521px){
+  .app{margin:24px auto;min-height:auto;border-radius:22px;}
+  .awning{border-radius:22px 22px 0 0;}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+  <!-- 1. 庇ストライプ + ヘッダー -->
+  <div class="awning"></div>
+  <header class="topbar">
+    <div class="brand">BLUFF<span>.</span> BAKERY</div>
+    <div class="tag">RECRUIT</div>
+  </header>
+
+  <!-- 2. ヒーロー -->
+  <section class="hero">
+    <span class="swap">写真エリア</span>
+    <div class="photo"></div>
+    <div class="scrim"></div>
+    <div class="inner">
+      <span class="kicker">Recruit / 応募の前に</span>
+      <h1>JOIN OUR<br><em>BAKERY</em></h1>
+      <p class="lead">毎朝、いいパンと、いい空気を焼いています。<br>働く前に、うちのことを知ってください。</p>
+      <p class="sub">面接の“前”に、おたがいのことをすり合わせるページです。</p>
+    </div>
+    <div class="scrollcue"><span>SCROLL</span><span class="bar"></span></div>
+  </section>
+
+  <!-- 3-a. はじめに（店の空気） -->
+  <section class="reveal">
+    <span class="eyebrow">About us</span>
+    <h2>“おいしい”の前に、<br><span class="u">ちゃんとした毎日</span>があります。</h2>
+    <div class="body">
+      <p>朝は早い。粉にまみれる。手も荒れる。<br>それでも、焼き上がりの香りと「おいしかった」の一言で、報われる仕事です。</p>
+      <p>私たちが大事にしているのは、派手さより清潔さ。要領より、誠実さ。<br>ニューヨークのベーカリーみたいに、堂々と、気取らず。</p>
+    </div>
+    <!-- ※上の文章は仮。実際の店主の言葉に差し替えてください -->
+  </section>
+
+  <div class="shot shot--bread reveal">
+    <span class="swap">写真エリア</span>
+    <div class="photo"></div>
+    <div class="cap">毎朝、店で焼いています。</div>
+  </div>
+
+  <!-- 3-a15. 入口（職種＋働き方）— パンだけに見せない -->
+  <section class="ways-sec reveal">
+    <span class="eyebrow">Where to start</span>
+    <h2>入口は、<br><span class="u">ひとつじゃない。</span></h2>
+    <p class="note">パンだけじゃありません。下のどれかに「いいな」があれば、それが入口。最初から全部はやりません。</p>
+
+    <h3 class="subh"><span class="no">1</span>仕事の入口</h3>
+    <div class="roles">
+      <div class="role"><div class="thumb" style="background-image:url('https://images.pexels.com/photos/33593109/pexels-photo-33593109.jpeg?auto=compress&cs=tinysrgb&w=400');"></div><div class="rt">パン製造</div><div class="rd">仕込み〜成形〜焼成のまわり。</div></div>
+      <div class="role"><div class="thumb" style="background-image:url('https://images.pexels.com/photos/6488262/pexels-photo-6488262.jpeg?auto=compress&cs=tinysrgb&w=400');"></div><div class="rt">焼き菓子</div><div class="rd">クッキーやタルトなど。</div></div>
+      <div class="role"><div class="thumb" style="background-image:url('https://images.pexels.com/photos/7020283/pexels-photo-7020283.jpeg?auto=compress&cs=tinysrgb&w=400');"></div><div class="rt">販売・接客</div><div class="rd">レジ・陳列・袋づめ・お声がけ。</div></div>
+      <div class="role"><div class="thumb" style="background-image:url('https://images.pexels.com/photos/302893/pexels-photo-302893.jpeg?auto=compress&cs=tinysrgb&w=400');"></div><div class="rt">カフェ・コーヒー</div><div class="rd">ドリンクの用意など。</div></div>
+    </div>
+    <div class="role-note"><b>まだ迷っている人へ。</b>「決めてない」まま応募してOK。働き方や店の状況に合わせて、どこから始めるかを面接前に一緒に考えます。</div>
+
+    <h3 class="subh"><span class="no">2</span>働き方の入口</h3>
+    <div class="ways">
+      <div class="way"><div class="wt">正社員</div><div class="wd">じっくり幅広く関わりたい人に。</div></div>
+      <div class="way"><div class="wt">パート</div><div class="wd">扶養内・家庭と両立したい人に。</div></div>
+      <div class="way"><div class="wt">アルバイト</div><div class="wd">学校・Wワーク・週数日から。</div></div>
+      <div class="way"><div class="wt">まず相談したい</div><div class="wd">どれが合うか、面接前に相談でOK。</div></div>
+    </div>
+    <p class="note2">※募集している職種・雇用形態は、時期やお店の状況によります。くわしくは求人票や面接で確認できます。</p>
+    <!-- ※職種・雇用形態・写真はお店の実態に合わせて差し替え -->
+  </section>
+
+  <!-- 3-a2. はじめは、こんな仕事から（パート・アルバイト向けの温度） -->
+  <section class="get reveal">
+    <span class="eyebrow">What you'll do</span>
+    <h2>未経験でも、<br><span class="u">少しずつ覚えられる。</span></h2>
+    <div class="row"><div class="ck">✓</div><div><div class="tt">まずは、レジ・陳列・袋詰めから</div><div class="dd">かんたんなことから。急にむずかしい仕事は任せません。</div></div></div>
+    <div class="row"><div class="ck">✓</div><div><div class="tt">慣れたら、かんたんな仕込みのお手伝いも</div><div class="dd">できることが少しずつ増えていきます。自分のペースで。</div></div></div>
+    <div class="row"><div class="ck">✓</div><div><div class="tt">こまったら、すぐ聞ける空気です</div><div class="dd">ひとりで抱えなくて大丈夫。周りがフォローします。</div></div></div>
+    <div class="row"><div class="ck">✓</div><div><div class="tt">興味があることは、面接前に伝えてOK</div><div class="dd">どの入口から始めるかは、働き方や店の状況に合わせて相談します。</div></div></div>
+    <div class="row"><div class="ck">✓</div><div><div class="tt">朝の時間・週数日・扶養内でも</div><div class="dd">パン屋の空気が好き、くらいの気持ちで大丈夫です。</div></div></div>
+    <!-- ※仕事の入口（製造/焼き菓子/接客/コーヒー等）はお店の実態に合わせて調整 -->
+  </section>
+
+  <!-- 3-b. 働くということ（スタッフの声） -->
+  <section class="voices reveal">
+    <span class="eyebrow">Our people</span>
+    <h2>先に働いている人の、<br><span class="u">本音を置いておきます。</span></h2>
+    <div class="voice">
+      <!-- 仮素材：窓辺で仕込みをする若手（Pexels 30232344） -->
+      <div class="ava" style="background-image:url('https://images.pexels.com/photos/30232344/pexels-photo-30232344.jpeg?auto=compress&cs=tinysrgb&w=200');background-size:cover;background-position:center;color:transparent;"></div>
+      <div>
+        <q>未経験スタート。最初の1ヶ月はドキドキだったけど、今はレジも仕込みも普通にやれてます。</q>
+        <span class="who">パンづくり担当スタッフ / 20代</span>
+      </div>
+    </div>
+    <div class="voice">
+      <!-- 仮素材：こねる手元とスタッフ（Pexels 8902109） -->
+      <div class="ava" style="background-image:url('https://images.pexels.com/photos/8902109/pexels-photo-8902109.jpeg?auto=compress&cs=tinysrgb&w=200');background-size:cover;background-position:center;color:transparent;"></div>
+      <div>
+        <q>接客が好きで応募。常連さんに名前を覚えてもらえた日は、普通にうれしい。</q>
+        <span class="who">売り場担当スタッフ / 30代</span>
+      </div>
+    </div>
+    <!-- ※スタッフの実際のコメント・写真に差し替え。角丸の丸写真がおすすめ -->
+  </section>
+
+  <div class="shot shot--store reveal">
+    <span class="swap">写真エリア</span>
+    <div class="photo"></div>
+    <div class="cap">気取らないけど、雑じゃない。</div>
+  </div>
+
+  <!-- 3-c. 正直、大変なところ（やわらかく） -->
+  <section class="honest reveal">
+    <span class="eyebrow">Before you decide</span>
+    <h2>正直に言うと、<br><span class="u">ラクな仕事じゃない。</span></h2>
+    <p class="note">隠して入ってもらうより、先に知っておいてほしい現実です。</p>
+    <div class="hrow"><span class="hi"></span><div><div class="ht">朝は、早いです</div><div class="hd">製造は早番あり。無理のないシフトは一緒に決めます。</div></div></div>
+    <div class="hrow"><span class="hi"></span><div><div class="ht">立ち仕事で、動き回ります</div><div class="hd">体は使います。慣れると気にならなくなる人が多い。</div></div></div>
+    <div class="hrow"><span class="hi"></span><div><div class="ht">忙しい時間は、スピード勝負</div><div class="hd">朝や週末はバタバタ。でも、チームで乗り切ります。</div></div></div>
+    <div class="hrow"><span class="hi"></span><div><div class="ht">最初は、覚えることが多い</div><div class="hd">1ヶ月はしんどい。そのぶん、できると楽しい。</div></div></div>
+    <!-- ※脅すためではなく、ミスマッチを減らすための正直コーナー -->
+  </section>
+
+  <!-- 3-c2. 働く条件（数字で正直に） -->
+  <section class="terms reveal">
+    <span class="eyebrow">Terms</span>
+    <h2>働く条件は、<br><span class="u">数字で正直に。</span></h2>
+    <div class="pills">
+      <span class="tp">未経験OK</span>
+      <span class="tp">扶養内・週数日OK</span>
+      <span class="tp">学生・主婦(夫)歓迎</span>
+      <span class="tp">Wワーク相談可</span>
+    </div>
+    <div class="trow"><div class="tk">時給</div><div class="tv"><b>1,100円〜</b><small>研修中も同じ時給。早朝は割増あり。</small></div></div>
+    <div class="trow"><div class="tk">勤務時間帯</div><div class="tv">6:00〜20:00 の間でシフト制<small>製造は早朝〜／販売は日中〜が中心です。</small></div></div>
+    <div class="trow"><div class="tk">朝の出勤（早番）</div><div class="tv">6:00 前後〜<small>早番の回数は相談して決めます。毎日ではありません。</small></div></div>
+    <div class="trow"><div class="tk">週の日数・時間</div><div class="tv">週2日・1日4時間〜OK<small>しっかり入りたい人も歓迎です。</small></div></div>
+    <div class="trow"><div class="tk">土日祝</div><div class="tv">入れると助かります（相談可）<small>平日のみ・週末のみも応相談。無理にとは言いません。</small></div></div>
+    <div class="trow"><div class="tk">月の収入めやす</div><div class="tv">週3日×6時間で 月8〜9万円ほど<small>シフト次第で増減します。あくまで目安です。</small></div></div>
+    <div class="trow"><div class="tk">試用期間</div><div class="tv">あり（1〜2ヶ月）<small>時給・条件は本採用と同じ。落とすための期間ではありません。</small></div></div>
+    <div class="trow"><div class="tk">時給アップ</div><div class="tv">あり（ときどき見直し）<small>できることが増えたら、時給に反映します。</small></div></div>
+    <p class="note">※金額・時間・日数はすべて<strong>記入例</strong>です。お店の実際の条件に差し替えてください。</p>
+  </section>
+
+  <!-- 3-d. 面接で聞きにくいこと、先に答える -->
+  <section class="faq reveal">
+    <span class="eyebrow">Honest answers</span>
+    <h2>面接で聞きにくいこと、<br><span class="u">先に答えます。</span></h2>
+    <details><summary>未経験でも、本当に大丈夫？</summary><div class="a">大丈夫です。今のスタッフもほとんどが未経験スタート。最初は先に働いているスタッフがついて、かんたんなことから順番に覚えます。</div></details>
+    <details><summary>シフトの融通はききますか？</summary><div class="a">学校・家庭・かけもちの事情、相談前提で一緒に組みます。固定でも週ごと提出でもOK。テスト期間や急な用事も、早めに言ってもらえれば調整します。</div></details>
+    <details><summary>職場の雰囲気・人間関係は？</summary><div class="a">年代はバラバラ、派手さはないけど感じのいいチームです。合わない働き方を無理強いはしません。気になるなら、面接前に一度お店を見にきてもらってもOK。</div></details>
+    <details><summary>家庭や学校と両立できますか？</summary><div class="a">両立しているメンバーが実際にいます。曜日・時間帯は事情に合わせて相談。「この曜日は無理」も遠慮なく言ってください。</div></details>
+    <details><summary>パン製造・焼き菓子・接客・コーヒー、全部に関われますか？</summary><div class="a">最初から全部をお願いするわけではありません。まずは働き方や経験に合わせて、できるところから始めます。興味がある仕事があれば、面接前に教えてください。店舗の状況に合わせて、どこから覚えていくかを一緒に確認します。</div></details>
+    <details><summary>接客から入って、製造にも関われますか？</summary><div class="a">入口はいろいろです。まずは一つの仕事から。慣れて、興味があれば、別の仕事に少しずつ関わることもできます（店舗の状況によります）。</div></details>
+    <details><summary>長く続けられるか不安です。</summary><div class="a">続けやすい役割からで大丈夫。焦らせません。まず数ヶ月やってみて、合うか判断してもらえればOKです。</div></details>
+    <!-- ※回答は仮。実際の条件・空気に合わせて書き換えてください -->
+  </section>
+
+  <!-- 6. フォーム前の語りかけ -->
+  <section class="prelude reveal">
+    <span class="eyebrow">Before we meet</span>
+    <h2>これは、選考じゃありません。</h2>
+    <div class="body">
+      <p>これは選考ではなく、<b>おたがいに無理がないかを確かめる場</b>です。<br>「入ってから、思ってたのと違った」を、先に無くしたい。</p>
+      <p>だから、あなたの<b>希望や不安を先に</b>聞かせてください。<br>合否のためではなく、気持ちよく働き始めるための確認です。</p>
+    </div>
+    <span class="pill">約1分 / 条件は聞きません・気になることだけ</span>
+  </section>
+
+  <!-- 7. フォーム本体（ステップ制） -->
+  <section class="entry" id="entry">
+    <div class="stephead">
+      <span class="stepno"><b id="cur">01</b> / 02</span>
+      <span class="stepno" style="letter-spacing:.02em;">条件は聞きません・空欄OK</span>
+    </div>
+    <div class="progress"><i id="bar"></i></div>
+
+    <form id="form" novalidate>
+
+      <!-- STEP 1 ：興味のある入口だけタップ（条件の再質問はしない） -->
+      <div class="fstep active" data-step="1">
+        <p class="q">まず、興味のあるところだけ。</p>
+        <p class="hint">条件は上で見たとおり。ここはタップだけ、ざっくりでOK。迷ってても大丈夫。</p>
+        <div class="field"><label>気になっている職種<span class="opt">いくつでも</span></label>
+          <div class="chips" data-name="job">
+            <button type="button" class="chip">パン製造</button>
+            <button type="button" class="chip">焼き菓子</button>
+            <button type="button" class="chip">販売・接客</button>
+            <button type="button" class="chip">カフェ・コーヒー</button>
+            <button type="button" class="chip">まだ迷っている</button>
+          </div></div>
+        <div class="field"><label>希望する働き方<span class="opt">いくつでも</span></label>
+          <div class="chips" data-name="employ">
+            <button type="button" class="chip">正社員</button>
+            <button type="button" class="chip">パート</button>
+            <button type="button" class="chip">アルバイト</button>
+            <button type="button" class="chip">相談したい</button>
+          </div></div>
+        <div class="field"><label>入れそうな時間帯<span class="opt">いくつでも</span></label>
+          <div class="chips" data-name="time">
+            <button type="button" class="chip">朝</button>
+            <button type="button" class="chip">昼</button>
+            <button type="button" class="chip">夕方</button>
+            <button type="button" class="chip">土日祝</button>
+            <button type="button" class="chip">相談したい</button>
+          </div></div>
+        <div class="fnav"><button type="button" class="btn btn--primary" data-next>次へ</button></div>
+      </div>
+
+      <!-- STEP 2 ：面接前のすり合わせ（不安＋その他）＆送信 -->
+      <div class="fstep" data-step="2">
+        <p class="q">面接の前に、聞いておきたいことは？</p>
+        <p class="hint">上のQ&Aで足りなかったことも、ここでどうぞ。不安なまま来なくていいように。</p>
+        <div class="field"><label>気になっていること<span class="opt">いくつでも・任意</span></label>
+          <div class="chips" data-name="worry">
+            <button type="button" class="chip">シフトの融通</button>
+            <button type="button" class="chip">未経験でも平気か</button>
+            <button type="button" class="chip">職場の雰囲気</button>
+            <button type="button" class="chip">体力・きつさ</button>
+            <button type="button" class="chip">両立できるか</button>
+            <button type="button" class="chip">長く続けられるか</button>
+          </div></div>
+        <div class="field"><label>聞いておきたいこと・不安なこと<span class="opt">任意</span></label>
+          <textarea class="underline" name="questions" placeholder="例）週末に用事が入ることがある／体力に自信がない／どのくらいで一人立ちできる？ など、正直に。"></textarea></div>
+        <div class="field"><label>その他、先に伝えておきたいこと<span class="opt">任意</span></label>
+          <textarea class="underline" name="other" placeholder="例）通える時間帯の事情／配慮してほしいこと／志望のきっかけ など。"></textarea></div>
+        <div class="fnav"><button type="button" class="btn btn--ghost" data-back>戻る</button><button type="submit" class="btn btn--primary">送って、面接前に伝える</button></div>
+      </div>
+
+      <!-- 送信後 -->
+      <div class="done" id="done">
+        <div class="mark">✓</div>
+        <h3>ありがとうございます。</h3>
+        <p>内容を確認して、こちらからご連絡します。<br>不安に思っていたことは、面接でちゃんとお話しします。</p>
+      </div>
+
+    </form>
+  </section>
+
+  <footer>
+    <div class="fbrand">BLUFF<span>.</span> BAKERY</div>
+    <div>© BLUFF BAKERY — Recruit</div>
+  </footer>
+
+  <!-- 固定CTA -->
+  <div class="cta" id="cta">
+    <button type="button" id="ctaBtn">エントリーへ進む</button>
+  </div>
+
+</div>
+
+<script>
+/* ---------- スクロールで浮かび上がる ---------- */
+const io = new IntersectionObserver((es)=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ---------- 固定CTA：ヒーローを過ぎたら出す / フォームでは隠す ---------- */
+const cta=document.getElementById('cta');
+const hero=document.querySelector('.hero');
+const entry=document.getElementById('entry');
+window.addEventListener('scroll',()=>{
+  const past = window.scrollY > hero.offsetHeight*0.7;
+  const atForm = window.scrollY + window.innerHeight > entry.offsetTop + 120;
+  cta.classList.toggle('show', past && !atForm);
+});
+document.getElementById('ctaBtn').addEventListener('click',()=>{
+  entry.scrollIntoView({behavior:'smooth'});
+});
+
+/* ---------- チップ選択 ---------- */
+document.querySelectorAll('.chips').forEach(group=>{
+  const multi = ['job','employ','time','worry'].includes(group.dataset.name); // これらは複数選択OK
+  group.addEventListener('click',e=>{
+    const c=e.target.closest('.chip'); if(!c)return;
+    if(multi){ c.classList.toggle('on'); }
+    else{ group.querySelectorAll('.chip').forEach(x=>x.classList.remove('on')); c.classList.add('on'); }
+  });
+});
+
+/* ---------- ステップ制御 ---------- */
+const steps=[...document.querySelectorAll('.fstep')];
+const bar=document.getElementById('bar');
+const cur=document.getElementById('cur');
+let i=0;
+function show(n){
+  steps[i].classList.remove('active');
+  i=n; steps[i].classList.add('active');
+  bar.style.width=((i+1)/steps.length*100)+'%';
+  cur.textContent=String(i+1).padStart(2,'0');
+  document.getElementById('entry').scrollIntoView({behavior:'smooth',block:'start'});
+}
+bar.style.width=(1/steps.length*100)+'%';
+
+function validate(step){
+  // 必須は STEP1 の name / contact のみ（負担を最小に）
+  if(step!==0) return true;
+  const s=steps[0];
+  let ok=true;
+  s.querySelectorAll('[required]').forEach(inp=>{
+    if(!inp.value.trim()){ inp.style.borderBottomColor='#B4623B'; ok=false; }
+    else inp.style.borderBottomColor='';
+  });
+  if(!ok) s.querySelector('[required]').focus();
+  return ok;
+}
+
+document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>{
+  if(!validate(i)) return;
+  if(i<steps.length-1) show(i+1);
+}));
+document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>{
+  if(i>0) show(i-1);
+}));
+
+/* ---------- 送信（デモ：画面内で完了表示） ---------- */
+document.getElementById('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  steps.forEach(s=>s.classList.remove('active'));
+  document.querySelector('.progress').style.display='none';
+  document.querySelector('.stephead').style.display='none';
+  document.getElementById('done').classList.add('show');
+  document.getElementById('done').scrollIntoView({behavior:'smooth',block:'center'});
+  /* 本番：ここで fetch() などで送信処理を実装 */
+});
+</script>
+</body>
+</html>
